@@ -9,7 +9,7 @@ I build and run production systems for real businesses: a Mexican non-bank lende
 ## 🚀 What I'm working on (2026)
 
 ### Crédito Express — Tech Lead (SOFOM, Mexico)
-Loan-origination platform for payroll-deduction lending: credit applications, contract PDF generation, biometric identity verification (national-ID OCR, facial liveness), MFA/OTP, and legally binding document signing. Private repos; ~2,800 commits across 20+ services since Feb 2025.
+Loan-origination platform for payroll-deduction lending: credit applications, contract PDF generation, biometric identity verification (national-ID OCR, facial liveness), MFA/OTP, and legally binding document signing. Private repos; 2,800+ commits across 20+ services since Feb 2025.
 
 **Stack:** React 18/19 · Vite · Node 22 · Hono 4 · Drizzle ORM · Python/Django 3.2 · PHP 8.2/Symfony 7 · MySQL 8 · PostgreSQL 15 · AWS (S3, EC2) · Docker · MediaPipe · Vitest · Playwright · PHPUnit/PHPStan
 
@@ -17,22 +17,27 @@ Loan-origination platform for payroll-deduction lending: credit applications, co
 - Leading the migration of a Django + PHP backend to a TypeScript API (Hono + Drizzle) against the same databases, verified with shadow tests that replay real requests side by side
 - Built a PDF document engine on `pdf-lib` (overlay/stamp, idempotent markers, barcodes, biometric signature stamps) replacing DOCX/reportlab templating
 - Facial liveness app with MediaPipe, embedded via iframe in the main SPA; national-ID OCR and verification flows
+- Integrated the lender's core loan-servicing system over its API: credit simulation, typed errors with retries, credential-free call logging, and an amortization-table PDF generated into each loan file
+- Automated contract delivery by email with a per-send audit log, permission-gated manual resend and a daily summary of undelivered contracts
+- Signed links that carry the token in the URL fragment so it never reaches access logs; contract downloads served through the API with a read-only key instead of presigned URLs
 - Planned and coordinated the production migration from a self-hosted VPS/PaaS to AWS (S3 mirror, DB migration, VPN, staged cutover), executed by the client's ops team from our runbooks
 - Security hardening after an intrusion: safe model registry instead of dynamic code execution, host IDS + honeypot, WAF with IP bans, CSP, CORS/authz lockdown, MFA/OTP, PDF sanitization
+- Production changes shipped as change-request packages: least-privilege database users, credential rotation, and SQL scripts that each come with a verification step and a rollback
 - Observability: Prometheus/Grafana/Loki/Alertmanager stack, Sentry/GlitchTip across 6 apps, custom health dashboard
-- Scale in production: 24K+ credit applications, 95K+ attached documents, 30K+ national-ID verifications and 2,100+ digitally signed contracts in 2026 alone, used daily by ~140 advisors across 90 branches
+- Scale in production: 34K+ credit applications, 131K+ attached documents and 50K+ national-ID verifications in 2026 alone, 15K+ digitally signed contracts to date, and ~210 advisors across 137 branches active in the last 30 days
 - Mentoring a small dev team (1:1s, PR review, requirements refinement with the Scrum/BA side)
 
 ### [Ready Set](https://github.com/ReadySet1/ready-set)
-On-demand courier and catering delivery platform for the Bay Area (Food Safety and HIPAA certified). Lead developer since May 2025; ~1,400 commits, currently at **v2.7.0**.
+On-demand courier and catering delivery platform for the Bay Area (Food Safety and HIPAA certified). Lead developer since May 2025; ~1,950 commits, currently at **v2.16.0**.
 
-**Stack:** Next.js 15.5 · React 19 · TypeScript 5.9 · Prisma 6 · Supabase (Postgres + Auth) · Stripe · Sanity CMS · Twilio · Resend · Mapbox · Cloudinary · Upstash Redis · Sentry-compatible tracking (GlitchTip) · Jest 30 · Playwright
+**Stack:** Next.js 15.5 · React 19 · TypeScript 5.9 · Prisma 6 · Supabase (Postgres + Auth) · Capacitor 6 (iOS/Android driver app) · Stripe · Sanity CMS · Twilio · Resend · Mapbox · Cloudinary · Upstash Redis · Sentry-compatible tracking (GlitchTip) · Jest 30 · Playwright
 
 **Highlights:**
-- Driver app: GPS tracking, shift management, delivery state machine, idempotent shift starts
-- Catering integrations (ezCater, CaterValley) and a partner API with authenticated endpoints
-- Delivery pricing calculator, role-based access control, admin task boards
-- Security sweeps (auth on all API routes, path-traversal removal, weekly `pnpm audit` + CodeQL)
+- Driver app: GPS tracking, shift management, delivery state machine, idempotent shift starts, live map guidance to the next stop, proof-of-delivery photos and signatures with an offline upload queue
+- Catering integrations (ezCater, CaterValley, CaterCow) and a partner API with authenticated endpoints and a durable webhook retry queue
+- Self-service order editing for vendors and clients, order times shown in the pickup address timezone, soft-deleted orders with a retention purge job
+- Delivery pricing calculator, role-based access control, admin task boards, driver job applications with verified document uploads
+- Security sweeps (auth on all API routes, file-upload authorization, path-traversal removal, weekly `pnpm audit` + CodeQL)
 - CI/CD: release-please versioning, multi-arch Docker images on GHCR, self-hosted on Dokploy, daily `pg_dump` backups with retention
 
 ### [Destino SF](https://github.com/ReadySet1/destino-sf)
@@ -45,14 +50,27 @@ E-commerce and catering platform for a San Francisco specialty food business. ~9
 - Shippo shipping and database-backed delivery zones for catering
 - Accessibility and performance gates in CI (axe, Lighthouse, bundle-size baseline)
 - Weekly DB backups and security audits that auto-open tracking issues
-- Diagnosed and fixed a production outage caused by a cron job disconnecting the shared Prisma client
+- Diagnosed and fixed a production outage caused by a cron job disconnecting the shared Prisma client, then made the client self-heal and guarded it against stray disconnects
+- Session checks on every admin server action and internal API route
 
 ### [Vetify](https://github.com/Ealanisln/vetify)
-Multi-tenant SaaS for veterinary clinics: scheduling, medical records, billing. ~850 commits, currently at **v1.11**.
+Multi-tenant SaaS for veterinary clinics: scheduling, medical records, billing. ~1,100 commits, currently at **v1.16**.
 
 **Stack:** Next.js 15.5 · React 19 · Prisma 6 · Kinde Auth · Stripe + Square · FullCalendar · Sentry · Playwright
 
-**Highlights:** subscription billing in local currency (MXN/CLP/COP/USD), trial lifecycle emails, tenant onboarding, PWA install flow, weekly E2E smoke suite.
+**Highlights:** subscription billing in local currency (MXN/CLP/COP/USD), trial lifecycle emails, tenant onboarding, PWA install flow, weekly E2E smoke suite. Since v1.12: email alerts to the clinic for public booking requests, scheduling in each clinic's timezone, inventory-linked medical records, API keys and webhooks (delivery history, secret rotation) for the top plan, and a 7-day grace period on failed subscription payments.
+
+---
+
+## 🌱 Open source
+
+### [S3 Explorer](https://github.com/Ealanisln/s3-explorer)
+A MinIO-like web console for any S3-compatible storage: self-hosted, multi-user, MIT licensed, at **v1.4.0**. Credentials are encrypted in the browser and never stored server-side; mandatory TOTP, SSRF protection on user-supplied endpoints, and an MCP server so AI agents can work with buckets through scoped tokens.
+
+**Stack:** Node.js · TypeScript · Express · SQLite (FTS5) · vanilla TypeScript SPA · Docker Compose + Caddy
+
+### [Before You Prompt](https://github.com/Ealanisln/before-you-prompt)
+A bilingual (EN/ES) planning guide and Claude Code skill for scoping a web project before asking an AI to build it.
 
 ---
 
